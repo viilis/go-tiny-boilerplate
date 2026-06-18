@@ -7,7 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```sh
 make build-run   # compile to tmp/main and execute
 make watch       # live reload on *.go changes via wgo (prompts to install if missing)
-go test ./...    # run tests
+make test        # go test ./...
+make lint        # golangci-lint run ./... (prompts to install if missing)
 ```
 
 ## Architecture
