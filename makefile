@@ -1,6 +1,15 @@
-build-run:
-	go build -o ./tmp/main ./cmd/app/main.go
-	./tmp/main
+APP := ./cmd/app
+BIN := ./tmp/main
+WGO_VER := @latest
+
+build:
+	mkdir -p $(dir $(BIN))
+	go build -o $(BIN) $(APP)
+
+run: build
+	$(BIN)
+
+build-run: run
 
 watch:
 	@if command -v wgo > /dev/null; then \
@@ -9,7 +18,7 @@ watch:
 		else \
 			read -p "'wgo' is not installed. Do you want to install it? [Y/n] " choice; \
 			if [ "$$choice" != "n" ] && [ "$$choice" != "N" ]; then \
-				go install github.com/bokwoon95/wgo@latest; \
+				go install github.com/bokwoon95/wgo$(WGO_VER); \
 				wgo -file .go clear :: wgo run ./cmd/app/main.go; \
 			else \
 				echo "You chose not to install wgo. Exiting..."; \
@@ -34,4 +43,4 @@ lint:
 		fi; \
 	fi
 
-.PHONY: watch build-run test lint
+.PHONY: build run build-run watch test lint
