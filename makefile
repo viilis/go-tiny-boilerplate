@@ -1,6 +1,8 @@
 APP := ./cmd/app
 BIN := ./tmp/main
 WGO_VER := @latest
+# Keep Lefthook consistent with the version declared in go.mod.
+LEFTHOOK_VER := @v2.1.9
 
 build:
 	mkdir -p $(dir $(BIN))
@@ -10,6 +12,9 @@ run: build
 	$(BIN)
 
 build-run: run
+
+setup:
+	go run github.com/evilmartians/lefthook/v2$(LEFTHOOK_VER) install
 
 watch:
 	@if command -v wgo > /dev/null; then \
@@ -43,4 +48,4 @@ lint:
 		fi; \
 	fi
 
-.PHONY: build run build-run watch test lint
+.PHONY: build run build-run setup watch test lint
